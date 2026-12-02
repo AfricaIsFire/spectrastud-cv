@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudFinder | New Sort</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- TASKBAR: identical in every page. Only the "active" class and
+       aria-current move to the page you are on. Each button is a real link, so the browser handles the
+       navigation (no JavaScript needed, and the Back button works). -->
+  <nav class="taskbar position-fixed top-0 bottom-0 start-0" aria-label="Main navigation">
+
+    <div class="logo">
+      <span class="logo-text">StudFinder</span>
+    </div>
+
+    <a class="taskbar-btn" href="dashboard.html">
+      <span class="btn-tile">
+        <img src="assets/images/dashboard-icon.png" class="taskbar-icon" alt="">
+        <span class="btn-label">Dashboard</span>
+      </span>
+    </a>
+
+    <a class="taskbar-btn" href="batches.html">
+      <span class="btn-tile">
+        <img src="assets/images/batches-icon.png" class="taskbar-icon" alt="">
+        <span class="btn-label">Batches</span>
+      </span>
+    </a>
+
+    <a class="taskbar-btn active" href="new_sort.html" aria-current="page">
+      <span class="btn-tile">
+        <img class="taskbar-icon" alt="">   <!-- TODO: new-sort icon -->
+        <span class="btn-label">New Sort</span>
+      </span>
+    </a>
+
+    <!-- Not part of the showcase yet: no href, so they do nothing. Give them one when their page exists. -->
+    <a class="taskbar-btn" aria-disabled="true">
+      <span class="btn-tile">
+        <img class="taskbar-icon" alt="">   <!-- TODO: inventory icon -->
+        <span class="btn-label">Inventory</span>
+      </span>
+    </a>
+
+    <a class="taskbar-btn" href="sets.html">
+      <span class="btn-tile">
+        <img class="taskbar-icon" alt="">   <!-- TODO: sets icon -->
+        <span class="btn-label">Sets</span>
+      </span>
+    </a>
+
+    <a class="taskbar-btn" aria-disabled="true">
+      <span class="btn-tile">
+        <img class="taskbar-icon" alt="">   <!-- TODO: profile icon -->
+        <span class="btn-label">Profile</span>
+      </span>
+    </a>
+
+  </nav>
+
+  <main>
+    <!-- New Sort content goes here (to be built from the mockup). -->
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
