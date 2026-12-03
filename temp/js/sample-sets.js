@@ -24,7 +24,7 @@
 // a list ("array") of set objects; [ ] holds the list, { } holds one set
 const sampleSets = [
   { id: 1, name: "The Batman\u2122 Batmobile\u2122", setNumber: "76332", piecesOwned: 330,  piecesNeeded: 330,  resaleValue: 25.22,  image: "assets/images/batman_batmobile.png", onDashboard: true  },
-  { id: 2, name: "Adventures in Bikini Bottom",      setNumber: "3827",  piecesOwned: 256,  piecesNeeded: 579,  resaleValue: 226.14, image: "assets/images/3827.png",  onDashboard: true  },
+  { id: 2, name: "Adventures in Bikini Bottom",      setNumber: "3827",  piecesOwned: 256,  piecesNeeded: 579,  resaleValue: 226.14, image: "assets/images/",  onDashboard: true  },
   { id: 3, name: "Millennium Falcon\u2122",           setNumber: "75375", piecesOwned: 480,  piecesNeeded: 921,  resaleValue: 64.99,  image: "assets/images/75375.png", onDashboard: true  },
   { id: 4, name: "Bonsai Tree",                      setNumber: "10281", piecesOwned: 300,  piecesNeeded: 878,  resaleValue: 38.00,  image: "assets/images/10281.png", onDashboard: false },  // not saved to the dashboard, so only the Sets tab will show it
   { id: 5, name: "Galaxy Explorer",                  setNumber: "10497", piecesOwned: 1254, piecesNeeded: 1254, resaleValue: 119.00, image: "assets/images/10497.png", onDashboard: false }

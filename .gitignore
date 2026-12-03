@@ -8,3 +8,6 @@ __pycache__/
 /synthetic_data/output/
 complete.zip
 ImportLDraw-*.zip
+
+# mac files
+.DS_Store
