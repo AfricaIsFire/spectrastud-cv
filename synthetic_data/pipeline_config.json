@@ -1,0 +1,27 @@
+{
+  "action": "render",
+  "blender_executable": null,
+  "ldraw_archive": null,
+  "import_ldraw_zip": null,
+  "parts_csv": "pilot_parts.csv",
+  "output_directory": "output/pilot",
+  "camera_height_mm": 125.0,
+  "frame_width_mm": 80.0,
+  "belt_offsets_mm": [],
+  "rig": {
+    "resolution_px": 512,
+    "cycles_samples": 32,
+    "frame_margin": 0.04,
+    "exposure_ev": -2.0,
+    "light_target_mm": [0, 0, 12],
+    "floor": {
+      "rgb_linear": [0.3, 0.3, 0.3],
+      "roughness": 0.72
+    },
+    "ambient_strength": 0.2,
+    "lights": [
+      {"name": "Key", "position_mm": [-90, -70, 140], "watts": 5.0, "size_mm": 120},
+      {"name": "Fill", "position_mm": [100, 35, 100], "watts": 3.0, "size_mm": 90}
+    ]
+  }
+}

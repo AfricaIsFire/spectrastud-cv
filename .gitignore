@@ -1,0 +1,10 @@
+# python files created locally
+__pycache__/
+*.py[cod]
+.venv/
+
+# local models, add-ons, and renders
+/synthetic_data/inputs/
+/synthetic_data/output/
+complete.zip
+ImportLDraw-*.zip

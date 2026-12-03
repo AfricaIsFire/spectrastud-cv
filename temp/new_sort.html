@@ -6,13 +6,166 @@
     <title>StudFinder | New Sort</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/styles.css" rel="stylesheet">
+    <style>
+      /* Let the sorting panel grow and scroll when the screen is short. */
+      .sort-page {
+        --taskbar-w: clamp(4.5rem, 11vw, 9rem);
+        height: auto;
+        overflow: auto;
+      }
+
+      .sort-page main {
+        min-height: 100vh;
+        min-height: 100dvh;
+        justify-content: center;
+        padding: clamp(1rem, 4vh, 2.75rem) clamp(0.5rem, 1.4vw, 1.25rem) 1rem;
+      }
+
+      /* Keep the taskbar labels readable and let its links scroll on short screens. */
+      .sort-page .taskbar {
+        background: #191919;
+        grid-template-rows: minmax(2rem, 0.5fr) repeat(6, minmax(3.75rem, 1fr));
+        overflow-y: auto;
+      }
+
+      .sort-page .btn-label {
+        font-size: clamp(0.6875rem, 14cqw, 0.9375rem);
+      }
+
+      .sort-nav-icon {
+        display: grid;
+        place-items: center;
+        height: 75cqw;
+        font-size: 56cqw;
+        line-height: 1;
+      }
+
+      .sort-nav-plus {
+        font-size: 80cqw;
+        font-weight: bold;
+      }
+
+      /* Match the mockup's rounded panel and inset sorting cards. */
+      .sort-panel {
+        --sort-border: #a5aaa5;
+        --sort-highlight: #8ed8ff;
+        --sort-selected: #1b2d36;
+        max-width: 72rem;
+        padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 7.5%, 5rem) 1.25rem;
+        background: var(--card-bg);
+        border: 1px solid var(--sort-border);
+        border-radius: clamp(1.5rem, 7vw, 4.5rem);
+      }
+
+      .sort-panel h1 {
+        font-size: clamp(1.375rem, 3vw, 2rem);
+      }
+
+      .sort-mode-grid {
+        padding-inline-end: 6%;
+      }
+
+      .sort-mode-card {
+        padding: 0.75rem;
+        border: 1px solid var(--sort-border);
+        border-radius: 0.8rem;
+      }
+
+      .sort-mode-card label,
+      label.sort-mode-card,
+      .sort-inventory-toggle {
+        cursor: pointer;
+      }
+
+      .sort-mode-help,
+      .sort-target-options {
+        margin-inline-start: 1.625rem; /* line up with the title after the radio and its gap */
+      }
+
+      /* The native controls handle checking. The card and focus ring make that state easy to see. */
+      .sort-panel .form-check-input {
+        font-size: 1.125rem;
+        border-color: var(--sort-border);
+        cursor: pointer;
+      }
+
+      .sort-panel .form-check-input:checked {
+        background-color: #10729e;
+        border-color: var(--sort-highlight);
+      }
+
+      .sort-mode-card:has(input:checked),
+      .sort-inventory-toggle:has(input:checked) {
+        color: white;
+        background: var(--sort-selected);
+        border-color: var(--sort-highlight);
+      }
+
+      .sort-mode-card:has(input:focus-visible),
+      .sort-inventory-toggle:has(input:focus-visible),
+      .sort-panel .form-select:focus-visible,
+      .sort-panel .btn:focus-visible {
+        outline: 2px solid var(--sort-highlight);
+        outline-offset: 3px;
+      }
+
+      /* The select and footer controls are large enough to use on a touch screen. */
+      .sort-panel .form-select,
+      .sort-panel .btn {
+        min-height: 2.75rem;
+      }
+
+      .sort-panel .form-select {
+        background-color: var(--card-bg);
+        border-color: var(--sort-border);
+      }
+
+      .sort-start-btn {
+        --bs-btn-bg: #10729e;
+        --bs-btn-border-color: #62b7da;
+        --bs-btn-hover-bg: #0c628b;
+        --bs-btn-hover-border-color: var(--sort-highlight);
+        --bs-btn-active-bg: #0a5275;
+        --bs-btn-active-border-color: var(--sort-highlight);
+      }
+
+      .sort-status:not(:empty) {
+        margin-top: 0.5rem;
+      }
+
+      /* Stack the cards when two columns would squeeze the labels. */
+      @media (max-width: 479px) {
+        .sort-mode-grid {
+          padding-inline-end: 0;
+        }
+
+        .sort-mode-grid > * {
+          width: 100%;
+        }
+
+        .sort-target-options {
+          margin-inline-start: 0;
+        }
+      }
+
+      /* Use system-drawn controls in high-contrast mode. */
+      @media (forced-colors: active) {
+        .sort-panel .form-check-input,
+        .sort-panel .form-select {
+          appearance: auto;
+          background-image: none;
+        }
+      }
+    </style>
 </head>
 
-<body>
+<body class="sort-page">
 
-  <!-- TASKBAR: identical in every page. Only the "active" class and
-       aria-current move to the page you are on. Each button is a real link, so the browser handles the
-       navigation (no JavaScript needed, and the Back button works). -->
+  <a class="visually-hidden-focusable btn btn-light position-fixed top-0 start-0 z-3 m-2" href="#new-sort">
+    Skip to sorting controls
+  </a>
+
+  <!-- TASKBAR: use the existing page links and fill the empty icon spots for this mockup. -->
   <nav class="taskbar position-fixed top-0 bottom-0 start-0" aria-label="Main navigation">
 
     <div class="logo">
@@ -35,39 +188,136 @@
 
     <a class="taskbar-btn active" href="new_sort.html" aria-current="page">
       <span class="btn-tile">
-        <img class="taskbar-icon" alt="">   <!-- TODO: new-sort icon -->
+        <span class="sort-nav-icon sort-nav-plus" aria-hidden="true">+</span>
         <span class="btn-label">New Sort</span>
       </span>
     </a>
 
     <!-- Not part of the showcase yet: no href, so they do nothing. Give them one when their page exists. -->
-    <a class="taskbar-btn" aria-disabled="true">
+    <a class="taskbar-btn" role="link" aria-disabled="true">
       <span class="btn-tile">
-        <img class="taskbar-icon" alt="">   <!-- TODO: inventory icon -->
+        <span class="sort-nav-icon" aria-hidden="true">🎒</span>
         <span class="btn-label">Inventory</span>
       </span>
     </a>
 
     <a class="taskbar-btn" href="sets.html">
       <span class="btn-tile">
-        <img class="taskbar-icon" alt="">   <!-- TODO: sets icon -->
+        <span class="sort-nav-icon" aria-hidden="true">📖</span>
         <span class="btn-label">Sets</span>
       </span>
     </a>
 
-    <a class="taskbar-btn" aria-disabled="true">
+    <a class="taskbar-btn" role="link" aria-disabled="true">
       <span class="btn-tile">
-        <img class="taskbar-icon" alt="">   <!-- TODO: profile icon -->
+        <span class="sort-nav-icon" aria-hidden="true">👤</span>
         <span class="btn-label">Profile</span>
       </span>
     </a>
 
   </nav>
 
-  <main>
-    <!-- New Sort content goes here (to be built from the mockup). -->
+  <main id="new-sort" tabindex="-1">
+    <div class="container-fluid sort-panel" data-bs-theme="dark">
+      <h1 class="fw-bold mb-3">Choose a Sorting Mode</h1>
+
+      <!-- One radio group lets the browser handle single selection and arrow-key navigation. -->
+      <fieldset>
+        <legend class="fs-6 mb-3">Select One Mode for this Session</legend>
+
+        <div class="row row-cols-2 gx-3 gx-md-5 gy-3 gy-lg-4 sort-mode-grid">
+          <div class="col">
+            <label class="sort-mode-card d-block h-100" for="sort-brand">
+              <span class="d-flex align-items-center gap-2 fw-semibold">
+                <input class="form-check-input m-0 flex-shrink-0" type="radio" name="sort-mode" id="sort-brand" value="brand"
+                       aria-labelledby="sort-brand-label" aria-describedby="sort-brand-help">
+                <span id="sort-brand-label">Brand</span>
+              </span>
+              <span class="sort-mode-help small d-block mt-1" id="sort-brand-help">Separate LEGO from other brands</span>
+            </label>
+          </div>
+
+          <div class="col">
+            <label class="sort-mode-card d-block h-100" for="sort-brick-type">
+              <span class="d-flex align-items-center gap-2 fw-semibold">
+                <input class="form-check-input m-0 flex-shrink-0" type="radio" name="sort-mode" id="sort-brick-type" value="brick-type"
+                       aria-labelledby="sort-brick-type-label" aria-describedby="sort-brick-type-help">
+                <span id="sort-brick-type-label">Brick Type</span>
+              </span>
+              <span class="sort-mode-help small d-block mt-1" id="sort-brick-type-help">Group pieces by category</span>
+            </label>
+          </div>
+
+          <div class="col">
+            <label class="sort-mode-card d-block h-100" for="sort-color">
+              <span class="d-flex align-items-center gap-2 fw-semibold">
+                <input class="form-check-input m-0 flex-shrink-0" type="radio" name="sort-mode" id="sort-color" value="color"
+                       aria-labelledby="sort-color-label" aria-describedby="sort-color-help">
+                <span id="sort-color-label">Color</span>
+              </span>
+              <span class="sort-mode-help small d-block mt-1" id="sort-color-help">Group pieces into seven rainbow color categories</span>
+            </label>
+          </div>
+
+          <div class="col">
+            <label class="sort-mode-card d-block h-100" for="sort-condition">
+              <span class="d-flex align-items-center gap-2 fw-semibold">
+                <input class="form-check-input m-0 flex-shrink-0" type="radio" name="sort-mode" id="sort-condition" value="condition"
+                       aria-labelledby="sort-condition-label" aria-describedby="sort-condition-help">
+                <span id="sort-condition-label">Condition</span>
+              </span>
+              <span class="sort-mode-help small d-block mt-1" id="sort-condition-help">Separate good and bad condition pieces</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Target Set is the fifth mode. The dropdown uses examples from js/sample-sets.js. -->
+        <div class="sort-mode-card mt-3">
+          <label class="d-block" for="sort-target">
+            <span class="d-flex align-items-center gap-2 fw-semibold">
+              <input class="form-check-input m-0 flex-shrink-0" type="radio" name="sort-mode" id="sort-target" value="target-set"
+                     aria-labelledby="sort-target-label" aria-describedby="sort-target-help">
+              <span id="sort-target-label">Target Set</span>
+            </span>
+            <span class="sort-mode-help small d-block mt-1" id="sort-target-help">Separate pieces needed for a selected build</span>
+          </label>
+
+          <div class="sort-target-options mt-2">
+            <label class="visually-hidden" for="target-set">LEGO set to sort for</label>
+            <select class="form-select form-select-sm" id="target-set" aria-describedby="target-set-help">
+              <option value="76332">LEGO Set #76332: The Batman&trade; Batmobile&trade;</option>
+              <option value="3827">LEGO Set #3827: Adventures in Bikini Bottom</option>
+              <option value="75375">LEGO Set #75375: Millennium Falcon&trade;</option>
+            </select>
+            <p class="small mt-2 mb-0" id="target-set-help">Matching pieces and other pieces will be sorted separately</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- The checkbox is a local toggle. Start Sorting only shows a message for the demo. -->
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+        <p class="small me-2 mb-0">Load bricks into hopper before starting</p>
+        <label class="btn btn-sm btn-outline-light sort-inventory-toggle d-inline-flex align-items-center gap-2">
+          Add to Inventory?
+          <input class="form-check-input m-0 flex-shrink-0" type="checkbox" id="add-to-inventory">
+        </label>
+        <button class="btn btn-sm btn-primary sort-start-btn px-4" type="button" id="start-sorting">Start Sorting</button>
+      </div>
+      <p class="sort-status small mb-0" role="status" id="sort-status"></p>
+    </div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Choosing a sample set also selects its sorting mode.
+    document.getElementById("target-set").addEventListener("change", () => {
+      document.getElementById("sort-target").checked = true;
+    });
+
+    // Show feedback for the dummy button so the click has a visible result.
+    document.getElementById("start-sorting").addEventListener("click", () => {
+      document.getElementById("sort-status").textContent = "Start Sorting is a demo button.";
+    });
+  </script>
 </body>
 </html>
