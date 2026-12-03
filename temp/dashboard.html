@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudFinder | Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- TASKBAR: identical in every page. Only the "active" class and
+       aria-current move to the page you are on. Each button is a real link, so the browser handles the
+       navigation (no JavaScript needed, and the Back button works). -->
+  <nav class="taskbar position-fixed top-0 bottom-0 start-0" aria-label="Main navigation">
+
+    <div class="logo">
+      <span class="logo-text">StudFinder</span>
+    </div>
+
+    <a class="taskbar-btn active" href="dashboard.html" aria-current="page">
+      <span class="btn-tile">
+        <img src="assets/images/dashboard-icon.png" class="taskbar-icon" alt="">
+        <span class="btn-label">Dashboard</span>
+      </span>
+    </a>
+
+    <a class="taskbar-btn" href="batches.html">
+      <span class="btn-tile">
+        <img src="assets/images/batches-icon.png" class="taskbar-icon" alt="">
+        <span class="btn-label">Batches</span>
+      </span>
+    </a>
+
+    <a class="taskbar-btn" href="new_sort.html">
+      <span class="btn-tile">
+        <img class="taskbar-icon" src="assets/images/new_sort-Icon.png" alt="">
+        <span class="btn-label">New Sort</span>
+      </span>
+    </a>
+
+    <!-- Not part of the showcase yet: no href, so they do nothing. Give them one when their page exists. -->
+    <a class="taskbar-btn" aria-disabled="true">
+      <span class="btn-tile">
+        <img class="taskbar-icon" src="assets/images/inventory-icon.png" alt="">
+        <span class="btn-label">Inventory</span>
+      </span>
+    </a>
+
+    <a class="taskbar-btn" href="sets.html">
+      <span class="btn-tile">
+        <img class="taskbar-icon" src="assets/images/sets-icon.png" alt="">
+        <span class="btn-label">Sets</span>
+      </span>
+    </a>
+
+    <a class="taskbar-btn" aria-disabled="true">
+      <span class="btn-tile">
+        <img class="taskbar-icon" src="assets/images/profile-icon.png" alt="">
+        <span class="btn-label">Profile</span>
+      </span>
+    </a>
+
+  </nav>
+
+  <main>
+
+    <!-- DASHBOARD: one fixed screen. Batch History on top, Saved Sets below. -->
+    <section class="dashboard">
+
+      <!-- Top panel: Batch History -->
+      <div class="panel">
+        <h2 class="batchhist-header" id="batchhist-title">Batch History</h2>
+
+        <!-- The black box. role="table" tells screen readers this is a table even though it is built from divs. -->
+        <div class="batch-box" role="table" aria-labelledby="batchhist-title">
+
+          <!-- Header strip: sits OUTSIDE the scrolling list, so it never moves. The wrapper reserves the same
+               scrollbar space as the list, which keeps its columns lined up with the cards. -->
+          <div class="batch-head-wrap">
+            <div class="batch-head" role="row">
+              <span class="batch-cell" role="columnheader">Batch #</span>
+              <span class="batch-cell" role="columnheader">Pieces Processed</span>
+              <span class="batch-cell" role="columnheader">Estimated Value</span>
+              <span class="batch-cell" role="columnheader">Date Processed</span>
+              <span class="batch-cell" role="columnheader">Actions</span>
+            </div>
+          </div>
+
+          <!-- The scrolling list. dashboard.js fills this with one card per batch. -->
+          <div class="batch-list" id="batchhist-body" role="rowgroup" tabindex="0" aria-label="Recent batches"></div>
+
+        </div>
+      </div>
+
+      <!-- Bottom panel: Saved Sets. dashboard.js fills the black box with up to 3 set cards. -->
+      <div class="panel">
+        <h2 class="sets-header" id="sets-title">Saved Sets</h2>
+        <div class="sets-box" id="sets-body" role="list" aria-labelledby="sets-title"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Card blueprint: the browser never shows a <template> directly. dashboard.js copies it once per batch
+       and fills in the text. Change the card's structure here and every card follows. -->
+  <template id="batch-card-template">
+    <div class="batch-card" role="row">
+      <span class="batch-cell batch-num" role="cell"></span>
+      <span class="batch-cell batch-pieces" role="cell"></span>
+      <span class="batch-cell batch-value" role="cell"></span>
+      <span class="batch-cell batch-date" role="cell"></span>
+      <span class="batch-cell" role="cell"><button class="details-btn" type="button">View Details</button></span>
+    </div>
+  </template>
+
+  <!-- Set card blueprint: same idea as the batch card above. set-data.js copies it once per saved set (at most 3)
+       and fills in the text. Top row: the bookmark (this set is saved to the dashboard), the picture of the finished
+       build, and the button that takes the set off the dashboard. -->
+  <template id="set-card-template">
+    <article class="set-card" role="listitem">
+
+      <div class="set-top">
+        <span class="set-bookmark" role="img" aria-label="Saved to dashboard" title="Saved to dashboard">
+          <svg viewBox="0 0 24 32" aria-hidden="true"><path d="M2 0h20v32l-10-8-10 8z"/></svg>
+        </span>
+
+        <div class="set-image"><img class="set-img" alt=""></div>
+
+        <!-- A circle with a minus (not the red square x of Delete Batch): it only takes the set off the dashboard. -->
+        <button class="set-remove" type="button" title="Remove from dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+        </button>
+      </div>
+
+      <div class="set-info">
+        <p class="set-name"></p>
+        <span class="set-id"></span>
+      </div>
+
+      <p class="set-resale"></p>
+
+      <div class="set-foot">
+        <span class="set-pieces"></span>
+        <span class="set-percent"></span>
+        <!-- Placeholder: this will open the set's details (the pieces list and, later, the instructions). It does nothing yet. -->
+        <button class="set-details-btn" type="button" title="Set details are coming soon">Set Details</button>
+      </div>
+
+      <div class="set-progress" role="progressbar" aria-label="Pieces owned" aria-valuemin="0" aria-valuemax="100">
+        <span class="set-progress-fill"></span>
+      </div>
+    </article>
+  </template>
+
+  <!-- Bootstrap's script is not used by the dashboard right now (no tabs anymore). It stays so Bootstrap
+       components, like the Saved Sets sliding window, can be added without touching every page again.
+       Our scripts come after it, in this order: the sample data, the data functions that use it, then this page's script. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/sample-batches.js"></script>
+  <script src="js/sample-sets.js"></script>
+  <script src="js/batch-data.js"></script>
+  <script src="js/set-data.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

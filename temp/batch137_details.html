@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudFinder | Batch Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- TASKBAR: identical in every page. Only the "active" class and aria-current move to the page you are on.
+       Each button is a real link, so the browser handles the navigation (no JavaScript needed, and Back works). -->
+  <nav class="taskbar position-fixed top-0 bottom-0 start-0" aria-label="Main navigation">
+
+    <div class="logo">
+      <span class="logo-text">StudFinder</span>
+    </div>
+
+    <a class="taskbar-btn" href="dashboard.html">
+      <span class="btn-tile">
+        <img src="assets/images/dashboard-icon.png" class="taskbar-icon" alt="">
+        <span class="btn-label">Dashboard</span>
+      </span>
+    </a>
+
+    <a class="taskbar-btn active" href="batches.html" aria-current="page">
+      <span class="btn-tile">
+        <img src="assets/images/batches-icon.png" class="taskbar-icon" alt="">
+        <span class="btn-label">Batches</span>
+      </span>
+    </a>
+
+    <a class="taskbar-btn" href="new_sort.html">
+      <span class="btn-tile">
+        <img class="taskbar-icon" src="assets/images/new_sort-Icon.png" alt="">
+        <span class="btn-label">New Sort</span>
+      </span>
+    </a>
+
+    <!-- Not part of the showcase yet: no href, so they do nothing. Give them one when their page exists. -->
+    <a class="taskbar-btn" aria-disabled="true">
+      <span class="btn-tile">
+        <img class="taskbar-icon" src="assets/images/inventory-icon.png" alt="">
+        <span class="btn-label">Inventory</span>
+      </span>
+    </a>
+
+    <a class="taskbar-btn" href="sets.html">
+      <span class="btn-tile">
+        <img class="taskbar-icon" src="assets/images/sets-icon.png" alt="">
+        <span class="btn-label">Sets</span>
+      </span>
+    </a>
+
+    <a class="taskbar-btn" aria-disabled="true">
+      <span class="btn-tile">
+        <img class="taskbar-icon" src="assets/images/profile-icon.png" alt="">
+        <span class="btn-label">Profile</span>
+      </span>
+    </a>
+
+  </nav>
+
+  <main>
+    <section class="details">
+
+      <!-- Batch information: three boxes across the top -->
+      <div class="details-heads">
+        <h1 class="info-box">Batch <span id="batchId">137</span> Details</h1>
+        <div class="info-box">Date Processed: 12/1/2026</div>
+        <div class="info-box">Status: Completed</div>
+      </div>
+
+      <!-- The big rounded panel -->
+      <div class="details-panel">
+
+        <!-- Back and Delete -->
+        <div class="details-top">
+          <a href="batches.html" class="outline-btn back-btn" aria-label="Back to Batches">&larr;</a>
+
+          <button class="batch-delete" type="button" id="deleteBatch" data-batch-id="137">
+            <span class="delete-x" aria-hidden="true">&times;</span>
+            <span>Delete Batch</span>
+          </button>
+        </div>
+
+        <!-- Batch statistics -->
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th scope="col">Pieces Scanned</th>
+              <th scope="col">Added to Inventory</th>
+              <th scope="col">LEGO / Offbrand</th>
+              <th scope="col">Estimated Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>31</td>
+              <td>22</td>
+              <td>20 / 2</td>
+              <td>$1.96</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Search and filters -->
+        <div class="parts-tools" data-bs-theme="dark">
+          <input type="search" id="partSearch" class="form-control" placeholder="Search Part Name or ID" aria-label="Search Part Name or ID">
+          <button class="outline-btn" type="button">Filters</button>
+        </div>
+
+        <!-- Parts table: the box scrolls, the header row stays put -->
+        <div class="parts-scroll" tabindex="0" role="region" aria-label="Parts added in this batch">
+          <table class="parts-table">
+            <thead>
+              <tr>
+                <th scope="col">Part</th>
+                <th scope="col">Part ID</th>
+                <th scope="col">Color</th>
+                <th scope="col">Brand</th>
+                <th scope="col">Condition</th>
+                <th scope="col">QTY Added</th>
+                <th scope="col">Unit Value</th>
+                <th scope="col">Total Value</th>
+              </tr>
+            </thead>
+            <tbody id="batchParts">
+              <tr>
+                <td>Brick 2x4</td>
+                <td>3001</td>
+                <td>Red</td>
+                <td>LEGO</td>
+                <td>Good</td>
+                <td>6</td>
+                <td>$0.10</td>
+                <td>$0.60</td>
+              </tr>
+              <tr>
+                <td>Plate 1x2</td>
+                <td>3023</td>
+                <td>Aqua</td>
+                <td>LEGO</td>
+                <td>Good</td>
+                <td>4</td>
+                <td>$0.05</td>
+                <td>$0.20</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/sample-batches.js"></script>
+  <script src="js/batch-data.js"></script>
+  <script src="js/details.js"></script>
+</body>
+</html>
