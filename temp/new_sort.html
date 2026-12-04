@@ -305,6 +305,64 @@
       </div>
       <p class="sort-status small mb-0" role="status" id="sort-status"></p>
     </div>
+
+    <!-- Keep the photo steps inside main so the skip link works on each screen. -->
+    <div class="container-fluid sort-panel" id="sort-photo-preview" data-bs-theme="dark" hidden>
+      <div id="sort-photo-upload" hidden>
+        <h1 class="fw-bold mb-3" tabindex="-1">Identify a Brick</h1>
+
+        <form id="sort-photo-form">
+          <label class="form-label" for="sort-photo-file">Brick photo</label>
+          <input class="form-control" type="file" id="sort-photo-file" name="query_image" accept="image/*"
+                 aria-describedby="sort-photo-help sort-photo-error" required>
+          <p class="form-text mb-2" id="sort-photo-help">
+            Use a clear photo of one piece. Identify Brick sends the photo to Brickognize.
+          </p>
+          <p class="text-danger-emphasis mb-0" id="sort-photo-error" role="alert"></p>
+
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <button class="btn btn-primary sort-start-btn" type="submit">Identify Brick</button>
+            <button class="btn btn-outline-light" type="button" data-sort-photo-back>Back to Sorting Modes</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="sort-photo-loading" hidden>
+        <h1 class="fw-bold mb-3" tabindex="-1">Identifying Your Brick</h1>
+        <div class="d-flex align-items-center gap-3 mb-3" role="status">
+          <div class="spinner-border text-info flex-shrink-0" aria-hidden="true"></div>
+          <p class="mb-0">Waiting for Brickognize&hellip;</p>
+        </div>
+        <button class="btn btn-outline-light" type="button" id="sort-photo-cancel">Cancel</button>
+      </div>
+
+      <div id="sort-photo-result" hidden>
+        <h1 class="fw-bold mb-3" tabindex="-1">Identification Result</h1>
+        <p class="mb-3" id="sort-photo-empty" hidden>No match found. Try a clearer photo of one piece.</p>
+
+        <!-- Show the best match and its catalog image when Brickognize has one. -->
+        <div class="border rounded p-3 mb-3" id="sort-photo-match" hidden>
+          <div class="d-flex flex-wrap align-items-start gap-3">
+            <img class="object-fit-contain rounded bg-light" id="sort-photo-thumbnail" width="112" height="112"
+                 alt="" referrerpolicy="no-referrer" hidden>
+            <div class="text-break">
+              <h2 class="h5" id="sort-photo-name"></h2>
+              <dl class="mb-0">
+                <dt>Part number</dt>
+                <dd id="sort-photo-number"></dd>
+                <dt>Match score</dt>
+                <dd class="mb-0" id="sort-photo-score"></dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-primary sort-start-btn" type="button" id="sort-photo-again">Identify Another Brick</button>
+          <button class="btn btn-outline-light" type="button" data-sort-photo-back>Back to Sorting Modes</button>
+        </div>
+      </div>
+    </div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
@@ -319,5 +377,6 @@
       document.getElementById("sort-status").textContent = "Start Sorting is a demo button.";
     });
   </script>
+  <script src="js/sort-photo.js"></script>
 </body>
 </html>
