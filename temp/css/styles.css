@@ -22,7 +22,7 @@
         max() picks the larger of its two values: 12.5vw is 1/8 of the window width, and 68px is a floor that stops
         the taskbar from getting unreadably thin on tiny windows. (Both numbers are a quarter smaller than before:
         they were 16.667vw, the old col-2 size, and 90px.) */
-     --taskbar-w: max(68px, 12.5vw);
+     --taskbar-w: max(58px, 10.625vw);
    
      --active-icon: #437c45;               /* bright green used for the active page's border */
      --active-fill: #59af0e40;             /* same green plus an 8-digit hex alpha: the last two digits (40) mean about 25% opaque, so the icon and label show through */
