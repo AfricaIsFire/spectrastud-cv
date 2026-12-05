@@ -9,7 +9,6 @@
     <style>
       /* Let the sorting panel grow and scroll when the screen is short. */
       .sort-page {
-        --taskbar-w: clamp(4.5rem, 11vw, 9rem);
         height: auto;
         overflow: auto;
       }
@@ -26,10 +25,6 @@
         background: #191919;
         grid-template-rows: minmax(2rem, 0.5fr) repeat(6, minmax(3.75rem, 1fr));
         overflow-y: auto;
-      }
-
-      .sort-page .btn-label {
-        font-size: clamp(0.6875rem, 14cqw, 0.9375rem);
       }
 
       .sort-nav-icon {
