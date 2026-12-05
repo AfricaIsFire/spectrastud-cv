@@ -16,7 +16,7 @@
    {
      --bg: #1a2b1a;                        /* page background: dark green */
      --txt-clr: white;                     /* default text color (used by the taskbar buttons) */
-     --taskbar-bg: #111827;                /* taskbar background: dark blue-gray */
+     --taskbar-bg: #191919;                /* taskbar background: dark blue-gray */
    
      /* ONE source of truth for the taskbar width AND main's left offset, so the two can never drift apart.
         max() picks the larger of its two values: 12.5vw is 1/8 of the window width, and 68px is a floor that stops
