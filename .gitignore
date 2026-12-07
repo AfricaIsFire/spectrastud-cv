@@ -11,3 +11,4 @@ ImportLDraw-*.zip
 
 # mac files
 .DS_Store
+/brick_crops/
