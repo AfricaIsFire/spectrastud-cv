@@ -311,7 +311,6 @@
    {
      justify-self: center;                 /* centers the heading box horizontally above its box (it is a grid item) */
      margin: 0;                            /* removes Bootstrap's space under h2 so the panel's row-gap controls the spacing */
-     min-width: 100px;           /* FIX 6: was fixed width: 100px */
      width: fit-content;                   /* box shrinks to fit its text instead of stretching across the panel */
      text-align: center;                   /* centers the text inside the box */
      padding: 6px 1rem;          /* horizontal padding so longer labels have room */
@@ -337,7 +336,6 @@
      justify-self: center;                  /* pins the heading to the center edge of its grid column */
    }
    
-   
    /* ==========================================================
       GROUP 7: BATCH HISTORY BOX AND HEADER STRIP
       The black box, plus the fixed strip of column names at its top.
@@ -356,7 +354,8 @@
      padding: clamp(4px, 1.2vh, 12px);     /* breathing room inside the black box; clamp keeps it between 4px and 12px */
      background: var(--panel-bg);          /* the black fill */
      border: 1px solid var(--taskbar-border);  /* thin gray outline, same color as the taskbar's */
-   }
+     border-radius: calc(clamp(1rem, 2vh, 2rem) + clamp(4px, 1.2vh, 12px));
+    }
    
    .batch-head-wrap                        /* wrapper around the header strip; its only job is reserving scrollbar space */
    {
@@ -510,6 +509,7 @@
      padding: clamp(4px, 1.2vh, 12px);     /* breathing room inside the box; the same as the Batch History box */
      background: var(--panel-bg);          /* same black as the Batch History box */
      border: 1px solid var(--taskbar-border);  /* same thin gray outline */
+     border-radius: calc(clamp(1rem, 3vh, 2rem) + clamp(4px, 1.2vh, 12px));
      color: var(--muted-txt);              /* dimmed text, used by the empty message */
      font-size: clamp(0.7rem, 2vh, 1rem);  /* the empty message scales with window height, between 0.7rem and 1rem */
    }
