@@ -461,17 +461,16 @@
    .details-btn                            /* the View Details button inside each card */
    {
      display: block;                       /* a block can be centered with auto margins */
-     width: 80%;                           /* 80% of its column's width, so the button scales with the window */
-     height: 62cqh;                        /* 62% of the card's height (cqh measures the card, the nearest container above) */
+     width: 45%;                           /* 80% of its column's width, so the button scales with the window */
+     height: 44cqh;                        /* 62% of the card's height (cqh measures the card, the nearest container above) */
      margin-inline: auto;                  /* auto left and right margins center the button in its column */
      padding: 0;                           /* removes default padding; the width and height above control the size */
      background: var(--card-bg);           /* the card's own dark fill, NOT transparent: a transparent button would show the card's green while the card is hovered. Now only the button's own hover (below) changes it */
      color: var(--txt-clr);                /* buttons don't inherit text color, so it is set here */
      border: 2px solid var(--card-border); /* white outline, like the picture */
      border-radius: 0.3rem;                /* slightly rounded corners */
-     font-size: min(1.7cqw, 28cqh);        /* same size formula as the card's values, so the text matches */
+     font-size: min(1.5cqw, 28cqh);        /* same size formula as the card's values, so the text matches */
      font-weight: bold;                    /* bold, like the picture */
-     white-space: nowrap;                  /* keeps "View Details" on one line */
      cursor: pointer;                      /* hand cursor on hover, a signal that it's clickable */
    }
    
@@ -736,7 +735,12 @@
    
    .batches                                /* this page's list shows more cards at once, so each card is smaller */
    {
-     --cards-in-view: 7;                   /* 7 cards fit on screen instead of the dashboard's 3. Change this one number to fit more or fewer */
+     --cards-in-view: 8;                   /* 7 cards fit on screen instead of the dashboard's 3. Change this one number to fit more or fewer */
+   }
+
+   .batches .batch-box                     /* the black box behind the table, on this page only (the dashboard's stays square) */
+   {
+     border-radius: calc(0.9rem + clamp(4px, 1.2vh, 12px));  /* rounded corners: the cards' corner radius (0.9rem) plus the box's padding, so the box and the cards inside it curve together (concentric), like the Sets box */
    }
    
    .batches .batch-head                    /* the header strip, scaled down to stay in proportion with the smaller cards */
@@ -822,26 +826,25 @@
      display: flex;                        /* puts the two buttons in a row */
      align-items: center;                  /* centers them top to bottom */
      justify-content: center;              /* and left to right */
-     gap: 0.4rem;                          /* space between them */
+     gap: 0.3rem;                          /* space between them */
+     width: 65%;                           /* the pair spans 65% of the Actions column and is centered under the "Actions" header (the cell is a grid item, so margins center it) */
+     margin-inline: auto;
      overflow: visible;                    /* .batch-cell clips overflow; this lets the keyboard focus rings show */
    }
    
    .batch-actions .details-btn             /* View Details when it shares its cell with the delete button */
    {
-     flex: 1 1 0;                          /* shares the cell's width with the delete button, taking what it leaves */
-     width: auto;                          /* the dashboard's 80% width no longer applies */
-     min-width: 0;                         /* lets the button shrink instead of pushing the delete button out */
-     margin-inline: 0;                     /* the dashboard centers it with auto margins; here the flex row centers it */
-   }
+     flex: 1 1 1;
+     height: 46cqh;                        /* the same height as the delete square below: 46% of the card (cqh measures the card above). Cards are now 12% shorter, so this went up from 40% to keep the buttons the same pixel size */
+     width: 62%;
+     font-size: min(1.4cqw, 28cqh);        /* same size formula as the card's values, so the text matches */
+    }
    
    .delete-btn                             /* the red x square */
    {
-     flex: 0 0 auto;                       /* keeps its size */
-     display: grid;                        /* grid to center the x */
      place-items: center;                  /* centers the x both ways */
-     height: 62cqh;                        /* same height as View Details: 62% of the card (cqh measures the card above) */
+     height: 46cqh;                        /* exactly the same height as View Details: 46% of the card (cqh measures the card above) */
      aspect-ratio: 1;                      /* width equals height, so it is a square */
-     padding: 0;                           /* the size above controls it */
      background: var(--danger);            /* red square */
      color: black;                         /* black x, like the mockup */
      border: 0;                            /* no outline */
