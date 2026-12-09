@@ -1012,7 +1012,7 @@
 {
   container-type: size;                 /* a size container, so each card can work out its height from this box's height */
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));  /* two equal columns: a "n x 2" matrix. The cards fill left to right, then start a new row */
+  grid-template-columns: repeat(3, minmax(0, 1fr));  /* two equal columns: a "n x 2" matrix. The cards fill left to right, then start a new row */
   align-content: start;                 /* extra rows stack from the top instead of stretching to fill the box */
   justify-items: center;                /* a card narrower than its column sits in the middle of it */
   gap: var(--card-gap);                 /* space between cards, sideways and downward */
@@ -1024,6 +1024,7 @@
   padding: clamp(4px, 1.2vh, 12px);     /* breathing room inside the box; the same as the dashboard's boxes */
   background: var(--panel-bg);          /* same black as the other boxes */
   border: 1px solid var(--taskbar-border);  /* same thin gray outline */
+  border-radius: calc(clamp(1rem, 4vh, 2rem) + clamp(4px, 1.2vh, 12px));
   color: var(--muted-txt);              /* dimmed text, used by the empty message */
   font-size: clamp(0.7rem, 2vh, 1rem);  /* the empty message scales with window height */
 }
